@@ -9,7 +9,7 @@ export async function POST(req: Request) {
         client_id: "",
         client_secret: "",
         "Ocp-Apim-Subscription-Key": "",
-        "Merchant-Serial-Number": process.env.VIPPS_MERCHANT_SERIAL_NUMBER || "",
+        "Merchant-Serial-Number": "",
       },
     });
 
@@ -49,7 +49,7 @@ export async function POST(req: Request) {
               mobileNumber: "12345678",
             },
             merchantInfo: {
-              merchantSerialNumber: "364121",
+              merchantSerialNumber: "",
               callbackPrefix: process.env.NEXT_PUBLIC_VIPPS_CALLBACKPREFIX,
               fallBack: process.env.NEXT_PUBLIC_VIPPS_FALLBACK,
             },
