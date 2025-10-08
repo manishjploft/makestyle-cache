@@ -6,10 +6,10 @@ export async function POST(req: Request) {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
-        client_id: "",
+        client_id: process.env.VIPPS_CLIENT_ID || "",
         client_secret: process.env.VIPPS_CLIENT_SECRET || "",
-        "Ocp-Apim-Subscription-Key": "",
-        "Merchant-Serial-Number": "",
+        "Ocp-Apim-Subscription-Key": process.env.VIPPS_SUBSCRIPTION_KEY || "",
+        "Merchant-Serial-Number": process.env.VIPPS_MERCHANT_SERIAL_NUMBER || "",
       },
     });
 
@@ -37,8 +37,8 @@ export async function POST(req: Request) {
           headers: {
             "Content-Type": "application/json",
             Authorization: `Bearer ${data.access_token}`,
-            "Ocp-Apim-Subscription-Key": "",
-            "Merchant-Serial-Number": "",
+            "Ocp-Apim-Subscription-Key": process.env.VIPPS_SUBSCRIPTION_KEY || "",
+            "Merchant-Serial-Number": process.env.VIPPS_MERCHANT_SERIAL_NUMBER || "",
             "Vipps-System-Name": "acme",
             "Vipps-System-Version": "3.1.2",
             "Vipps-System-Plugin-Name": "acme-webshop",
@@ -49,7 +49,7 @@ export async function POST(req: Request) {
               mobileNumber: "12345678",
             },
             merchantInfo: {
-              merchantSerialNumber: "",
+              merchantSerialNumber: process.env.VIPPS_MERCHANT_SERIAL_NUMBER || "",
               callbackPrefix: process.env.NEXT_PUBLIC_VIPPS_CALLBACKPREFIX,
               fallBack: process.env.NEXT_PUBLIC_VIPPS_FALLBACK,
             },
