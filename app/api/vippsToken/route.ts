@@ -7,7 +7,7 @@ export async function POST(req: Request) {
       headers: {
         "Content-Type": "application/json",
         client_id: "",
-        client_secret: process.env.NEXT_PUBLIC_VIPPS_CALLBACKPREFIX || "",
+        client_secret: process.env.VIPPS_CLIENT_SECRET || "",
         "Ocp-Apim-Subscription-Key": "",
         "Merchant-Serial-Number": "",
       },
